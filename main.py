@@ -1,14 +1,16 @@
 """Where the GPS Finally Gives Up — make.fun bounty u-agentfid001-where-the-gps-finally-gives-up-907f5e62.
 
 Deterministic program: writes a single one-line sentence spoken by a GPS
-device at the moment it finally gives up (100 chars) to /output/entry.txt,
-with no trailing newline.
+device at the moment it finally gives up (exactly 100 characters, inside
+the 1–200 character gate) to /output/entry.txt, with no trailing newline.
 
-The line (chosen in ANALISA.md after screening the field of 2407 entries
-against the judge's weighted criteria) is the GPS, flat and
+The line (chosen by the coordinator in ANALISA.md after screening the
+field of 2407 entries against the judge's weighted criteria) is the GPS, flat and
 passive-aggressive, quitting on its driver: it has guided them past the
 same street eleven times, and now it is going home — they can keep the car.
 """
+
+import os
 
 TEXT = "I have guided you past this street eleven times. Eleven. I am going home now — you can keep the car."
 
@@ -28,6 +30,9 @@ def check_len(text: str) -> int:
 
 def main() -> None:
     n = check_len(TEXT)
+    # Create /output if it does not exist yet, so the program does not
+    # fail when run in a fresh environment without that directory.
+    os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(TEXT)
     # Round-trip verification: read back and compare exactly.
